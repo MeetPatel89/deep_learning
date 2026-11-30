@@ -1,0 +1,525 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Intelligence Hub Briefing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one slide at a time, header claim, a wide figure card, then legend + narration. Amber = AI (flexible), teal = rules (approved, repeatable). */
+:root {
+  --bg: #F2F5F6; --surface: #FFFFFF; --ink: #14212B; --ink-2: #3A4955; --muted: #5E6C78;
+  --line: #D3DADF; --line-strong: #9AA7B1; --edge: #7C8A95;
+  --rule: #0F6B66; --rule-fill: #0F6B66; --rule-soft: #E3F1EF; --rule-line: #9CCBC6; --on-rule: #FFFFFF; --on-rule-2: #CDEBE7;
+  --ai: #B45309; --ai-soft: #FDF0DF; --stop: #C0352B;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E161D; --surface: #15202A; --ink: #E7EEF2; --ink-2: #C3CED6; --muted: #93A2AE;
+  --line: #273541; --line-strong: #4A5A67; --edge: #7F909D;
+  --rule: #45C4B9; --rule-fill: #1A7C75; --rule-soft: #11302E; --rule-line: #2C6A65; --on-rule: #F2FFFD; --on-rule-2: #C7EDE8;
+  --ai: #F2A04A; --ai-soft: #33230F; --stop: #F47C6E; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E161D; --surface: #15202A; --ink: #E7EEF2; --ink-2: #C3CED6; --muted: #93A2AE;
+  --line: #273541; --line-strong: #4A5A67; --edge: #7F909D;
+  --rule: #45C4B9; --rule-fill: #1A7C75; --rule-soft: #11302E; --rule-line: #2C6A65; --on-rule: #F2FFFD; --on-rule-2: #C7EDE8;
+  --ai: #F2A04A; --ai-soft: #33230F; --stop: #F47C6E; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px; }
+
+/* Top bar */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 14px/1 var(--display); letter-spacing: .02em; }
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, var(--ai) 0 50%, var(--rule-fill) 50% 100%); }
+.brand small { font: 500 12px var(--body); color: var(--muted); letter-spacing: 0; }
+.tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.tab { border: 0; background: none; color: var(--muted); font: 500 13px var(--body); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.tab .n { font-family: var(--mono); margin-right: 6px; opacity: .7; }
+button:focus-visible { outline: 2px solid var(--rule); outline-offset: 2px; }
+
+/* Slide header */
+.head { display: grid; gap: 6px; max-width: 70ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font: 700 clamp(26px, 3.4vw, 40px)/1.08 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+h1 span { display: block; }
+h1 .ai { color: var(--ai); } h1 .rule { color: var(--rule); }
+.dek { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 64ch; }
+
+/* Figure */
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.scroll { overflow-x: auto; }
+.scroll svg { display: block; width: 100%; min-width: 860px; height: auto; color: var(--ink); }
+figcaption { padding: 12px 20px 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; color: var(--muted); font-size: 13px; }
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 18px; height: 12px; border-radius: 3px; border: 1.5px solid; }
+.sw.ai { background: var(--ai-soft); border-color: var(--ai); }
+.sw.rule { background: var(--rule-fill); border-color: var(--rule-fill); }
+.sw.person { background: var(--surface); border-color: var(--line-strong); }
+.sw.stop { border: 0; height: 0; border-top: 2px dashed var(--stop); border-radius: 0; }
+
+/* SVG parts (styled from the page) */
+.b { stroke-width: 1.5; transition: stroke-width .3s; }
+.plain .b { fill: var(--surface); stroke: var(--line-strong); }
+.ai .b { fill: var(--ai-soft); stroke: var(--ai); }
+.rule .b { fill: var(--rule-fill); stroke: var(--rule-fill); }
+.layer .b { fill: var(--rule-soft); stroke: var(--rule); }
+.chip rect { fill: var(--surface); stroke: var(--rule-line); stroke-width: 1; }
+.chip text { font: 500 13px var(--body); fill: var(--ink); text-anchor: middle; }
+.decision .b { fill: var(--surface); stroke: var(--ink-2); }
+.card .b { fill: var(--surface); stroke: var(--rule-line); stroke-width: 1; }
+.tt { font: 600 16px var(--display); fill: var(--ink); text-anchor: middle; }
+.ts { font: 400 12.5px var(--body); fill: var(--muted); text-anchor: middle; }
+.rule .tt { fill: var(--on-rule); } .rule .ts { fill: var(--on-rule-2); }
+.ai .ts { fill: var(--ink-2); }
+.start { text-anchor: start; }
+.lbl { font: 500 12px var(--body); fill: var(--muted); text-anchor: middle; }
+.lbl.start { text-anchor: start; }
+.band { font: 500 11.5px var(--mono); letter-spacing: .1em; fill: var(--muted); }
+.icon { fill: none; stroke: var(--ink-2); stroke-width: 1.75; stroke-linecap: round; }
+.seal { fill: var(--rule-fill); } .seal-tick { fill: none; stroke: var(--on-rule); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.db .b { fill: var(--rule-soft); stroke: var(--rule); }
+.db .rim { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.75; }
+.edge.stop { stroke: var(--stop); stroke-dasharray: 6 6; }
+.mk { fill: var(--edge); } .mk-stop { fill: var(--stop); }
+.x-mark circle { fill: var(--surface); stroke: var(--stop); stroke-width: 2; }
+.x-mark path { stroke: var(--stop); stroke-width: 2.25; stroke-linecap: round; }
+.x-mark text { font: 600 12px var(--body); fill: var(--stop); }
+.lbl.stop { fill: var(--stop); }
+
+/* Moving data along edges */
+.flow { fill: none; stroke: var(--rule); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 14;
+  opacity: 0; animation: travel 1.1s linear infinite; pointer-events: none; transition: opacity .3s; }
+.flow.ai-edge { stroke: var(--ai); }
+.flow.stop { stroke: var(--stop); stroke-dasharray: 2 10; }
+@keyframes travel { to { stroke-dashoffset: -16; } }
+[data-mode="overview"] .flow { opacity: .55; animation-duration: 2.2s; }
+[data-mode="walk"] .is-now .flow { opacity: 1; }
+
+/* Step states */
+[data-step] { transition: opacity .45s ease; }
+[data-mode="walk"] .is-future { opacity: .1; }
+[data-mode="walk"] .is-now .b { stroke-width: 3; animation: pulse 1.6s ease-in-out 1; }
+@keyframes pulse { 30% { stroke-width: 6; } }
+
+/* Example strip under figure 1 and anatomy under figure 2 */
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 16px 20px 18px; border-top: 1px solid var(--line); }
+.strip.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ex { min-width: 0; display: grid; align-content: start; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.ex .k { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ex .k b { font-weight: 500; color: var(--rule); }
+.ex.ai-ex { background: var(--ai-soft); border-color: color-mix(in srgb, var(--ai) 35%, transparent); }
+.ex p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.ex code, .ex pre { font: 12px/1.5 var(--mono); color: var(--ink); white-space: pre-wrap; word-break: break-word; margin: 0; }
+.ex .q { font-size: 14px; font-weight: 500; }
+.tag { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.tag.locked { background: var(--rule-fill); color: var(--on-rule); }
+.tag.free { background: var(--surface); color: var(--muted); border: 1px solid var(--line-strong); }
+[data-mode="walk"] .ex.is-now { border-color: var(--rule); box-shadow: 0 0 0 2px color-mix(in srgb, var(--rule) 30%, transparent); }
+
+/* Narration + controls */
+.talk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+.say { min-width: 0; display: grid; gap: 8px; }
+.say .where { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.say p { margin: 0; font: 400 clamp(17px, 1.6vw, 20px)/1.45 var(--body); max-width: 70ch; min-height: 3em; }
+.controls { display: grid; gap: 10px; justify-items: end; }
+.btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.btn { font: 500 13.5px var(--body); padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:disabled { opacity: .4; cursor: default; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); font: 500 11px var(--mono); cursor: pointer; padding: 0; }
+.dot[aria-current="step"] { background: var(--rule-fill); border-color: var(--rule-fill); color: var(--on-rule); }
+.hint { font-size: 12px; color: var(--muted); }
+kbd { font: 500 11px var(--mono); border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+
+@media (max-width: 820px) {
+  .strip, .strip.four { grid-template-columns: minmax(0, 1fr); }
+  .talk { grid-template-columns: minmax(0, 1fr); }
+  .controls { justify-items: start; } .btns, .dots { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow { animation: none; } [data-mode="walk"] .is-now .b { animation: none; } [data-step] { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <div class="bar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Intelligence Hub <small>How it answers questions</small></div>
+    <div class="tabs" role="tablist" aria-label="Diagrams">
+      <button class="tab" role="tab" id="tab-semantic-layer" aria-controls="semantic-layer" data-go="0"><span class="n">1</span>Semantic layer</button>
+      <button class="tab" role="tab" id="tab-verified-queries" aria-controls="verified-queries" data-go="1"><span class="n">2</span>Verified queries</button>
+    </div>
+  </div>
+
+  <!-- ============ Diagram 1 ============ -->
+  <section class="slide" id="semantic-layer" role="tabpanel" aria-labelledby="tab-semantic-layer" data-mode="overview">
+    <div style="display:grid;gap:18px">
+      <header class="head">
+        <div class="eyebrow">Diagram 1 of 2 · From question to SQL</div>
+        <h1><span class="ai">AI understands the question.</span> <span class="rule">Rules write the query.</span></h1>
+        <p class="dek">The AI never writes SQL against the database. It speaks through a business dictionary your team approved, and a rules engine produces the SQL.</p>
+      </header>
+
+      <figure>
+        <div class="scroll">
+          <svg viewBox="0 62 1200 376" role="img" aria-label="A business user's question goes to an AI agent, which looks up business terms in the semantic layer. The semantic layer hands a typed request to the query engine, which writes SQL for the database. The answer returns to the user. A direct path from the AI agent to the database is blocked.">
+            <defs>
+              <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+              <marker id="a1x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk-stop" d="M0 0L10 5L0 10z"/></marker>
+            </defs>
+
+            <!-- step 2: the blocked shortcut -->
+            <g data-step="2">
+              <path class="edge stop" d="M330 195V96H1012"/>
+              <text class="lbl stop" x="670" y="84">Shortcut: the AI writes its own SQL against raw tables</text>
+              <g class="x-mark"><circle cx="1032" cy="96" r="14"/><path d="M1025 89l14 14M1039 89l-14 14"/><text x="1054" y="101">blocked</text></g>
+            </g>
+
+            <!-- step 1: user -->
+            <g data-step="1" class="plain">
+              <rect class="b" x="20" y="195" width="140" height="110" rx="14"/>
+              <circle class="icon" cx="90" cy="226" r="11"/><path class="icon" d="M70 258a20 17 0 0 1 40 0"/>
+              <text class="tt" x="90" y="281">Business user</text>
+              <text class="ts" x="90" y="297">plain English</text>
+            </g>
+            <g data-step="1"><path class="edge ai-edge" d="M160 250H230" marker-end="url(#a1)"/><text class="lbl" x="195" y="240">asks</text></g>
+
+            <!-- step 2: agent -->
+            <g data-step="2" class="ai">
+              <rect class="b" x="230" y="195" width="180" height="110" rx="14"/>
+              <text class="tt" x="320" y="238">AI agent</text>
+              <text class="ts" x="320" y="260">understands wording</text>
+              <text class="ts" x="320" y="277">picks business terms</text>
+            </g>
+
+            <!-- step 3: semantic layer -->
+            <g data-step="3"><path class="edge ai-edge" d="M410 250H500" marker-end="url(#a1)"/><text class="lbl" x="455" y="230">looks up</text><text class="lbl" x="455" y="243">terms</text></g>
+            <g data-step="3" class="layer">
+              <rect class="b" x="500" y="150" width="300" height="200" rx="16"/>
+              <text class="tt" x="650" y="180" style="font-size:17px">Semantic layer</text>
+              <text class="ts" x="650" y="199">the business dictionary, reviewed</text>
+              <g class="chip"><rect x="515" y="214" width="130" height="32" rx="8"/><text x="580" y="235">Datasets</text></g>
+              <g class="chip"><rect x="655" y="214" width="130" height="32" rx="8"/><text x="720" y="235">Fields</text></g>
+              <g class="chip"><rect x="515" y="256" width="130" height="32" rx="8"/><text x="580" y="277">Metrics</text></g>
+              <g class="chip"><rect x="655" y="256" width="130" height="32" rx="8"/><text x="720" y="277">Relationships</text></g>
+              <g class="chip"><rect x="515" y="298" width="130" height="32" rx="8"/><text x="580" y="319">Value meanings</text></g>
+              <g class="chip"><rect x="655" y="298" width="130" height="32" rx="8"/><text x="720" y="319">AI context</text></g>
+            </g>
+
+            <!-- step 4: typed request -->
+            <g data-step="4"><path class="edge" d="M800 250H860" marker-end="url(#a1)"/><text class="lbl" x="830" y="230">typed</text><text class="lbl" x="830" y="243">request</text></g>
+
+            <!-- step 5: engine -->
+            <g data-step="5" class="rule">
+              <rect class="b" x="860" y="195" width="160" height="110" rx="14"/>
+              <text class="tt" x="940" y="238">Query engine</text>
+              <text class="ts" x="940" y="260">rules, not guesses</text>
+              <text class="ts" x="940" y="277">same input, same SQL</text>
+            </g>
+            <g data-step="5"><path class="edge" d="M1020 250H1090" marker-end="url(#a1)"/><text class="lbl" x="1055" y="240">SQL</text></g>
+
+            <!-- step 6: database and the answer -->
+            <g data-step="6" class="db">
+              <text class="tt" x="1130" y="172">Database</text>
+              <text class="ts" x="1130" y="189">read-only</text>
+              <path class="b" d="M1090 212V292A40 10 0 0 0 1170 292V212"/>
+              <ellipse class="rim" cx="1130" cy="212" rx="40" ry="10"/>
+              <text class="ts" x="1130" y="262" style="fill:var(--ink-2)">Azure SQL</text>
+            </g>
+            <g data-step="6"><path class="edge" d="M1130 302V420H90V305" marker-end="url(#a1)"/><text class="lbl" x="620" y="410">answer, with how it was found</text></g>
+          </svg>
+        </div>
+
+        <div class="strip" aria-label="One question at each stage">
+          <div class="ex ai-ex" data-step="1"><div class="k">Question</div><p class="q">“Which licenses have a termination date between 1st September 2025 and 31st December 2025?”</p></div>
+          <div class="ex" data-step="3"><div class="k">Business terms</div><p>“licenses” → <b>Licenses</b> dataset</p><p>“termination date” → <b>Termination date</b>, a date field</p></div>
+          <div class="ex" data-step="4"><div class="k">Typed request <b>checked</b></div><pre>dataset  licenses
+filter   termination_date
+         between 2025-09-01
+         and 2025-12-31</pre></div>
+          <div class="ex" data-step="5"><div class="k">Generated SQL <b>by rules</b></div><code>SELECT LICENSE_NUMBER, … FROM PRODUCER_LICENSES WHERE TERMINATION_DATE BETWEEN ? AND ?</code></div>
+          <div class="ex" data-step="6"><div class="k">Answer</div><p>The matching licenses, with a note: filtered on Termination date, 1 Sep to 31 Dec 2025 inclusive.</p></div>
+        </div>
+
+        <figcaption>
+          <span class="key"><span class="sw person"></span>Person</span>
+          <span class="key"><span class="sw ai"></span>AI: reads language, flexible</span>
+          <span class="key"><span class="sw rule"></span>Rules: approved, same result every time</span>
+          <span class="key"><span class="sw stop"></span>Not allowed</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Diagram 2 ============ -->
+  <section class="slide" id="verified-queries" role="tabpanel" aria-labelledby="tab-verified-queries" data-mode="overview" hidden>
+    <div style="display:grid;gap:18px">
+      <header class="head">
+        <div class="eyebrow">Diagram 2 of 2 · Queries as assets</div>
+        <h1><span class="rule">Review a query once.</span> <span class="ai">Find it and reuse it every time.</span></h1>
+        <p class="dek">An expert's SQL is stored as a named, approved object. Search and AI find the right one for each question, and the reviewed SQL runs unchanged.</p>
+      </header>
+
+      <figure>
+        <div class="scroll">
+          <svg viewBox="0 0 1200 640" role="img" aria-label="Top: an expert uploads SQL, Knowledge Studio checks it, a reviewer approves it and it gets a signed receipt before joining the verified query library. Bottom: a question is searched against the library. An exact wording runs the reviewed SQL. A close wording asks 'Did you mean' and runs the reviewed SQL once confirmed. No match sends the AI to plan from datasets, and the query engine writes the SQL. Every path ends in an answer that shows its route.">
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+            </defs>
+
+            <text class="band" x="20" y="32">BUILD THE LIBRARY · EXPERTS, ONCE PER QUERY</text>
+
+            <g data-step="1" class="plain">
+              <rect class="b" x="20" y="50" width="200" height="84" rx="14"/>
+              <text class="tt" x="120" y="83">Upload SQL</text>
+              <text class="ts" x="120" y="104">query · label · description</text>
+              <text class="ts" x="120" y="120">+ notes for the AI</text>
+            </g>
+            <g data-step="2"><path class="edge" d="M220 92H300" marker-end="url(#a2)"/><text class="lbl" x="260" y="83">check</text></g>
+            <g data-step="2" class="rule">
+              <rect class="b" x="300" y="50" width="200" height="84" rx="14"/>
+              <text class="tt" x="400" y="83">Studio checks it</text>
+              <text class="ts" x="400" y="104">links datasets and fields</text>
+              <text class="ts" x="400" y="120">test-runs the SQL</text>
+            </g>
+            <g data-step="3"><path class="edge" d="M500 92H580" marker-end="url(#a2)"/><text class="lbl" x="540" y="83">propose</text></g>
+            <g data-step="3" class="plain">
+              <rect class="b" x="580" y="50" width="200" height="84" rx="14"/>
+              <text class="tt" x="680" y="83">Reviewer approves</text>
+              <text class="ts" x="680" y="104">a person signs off before</text>
+              <text class="ts" x="680" y="120">anyone relies on it</text>
+            </g>
+            <g data-step="4"><path class="edge" d="M780 92H860" marker-end="url(#a2)"/><text class="lbl" x="820" y="83">sign</text></g>
+            <g data-step="4" class="rule">
+              <rect class="b" x="860" y="50" width="200" height="84" rx="14"/>
+              <text class="tt" x="960" y="83">Signed receipt</text>
+              <text class="ts" x="960" y="104">a fingerprint of</text>
+              <text class="ts" x="960" y="120">the exact SQL</text>
+            </g>
+            <g data-step="4"><path class="edge" d="M960 134V190" marker-end="url(#a2)"/><text class="lbl start" x="972" y="167">publish</text></g>
+
+            <g data-step="4" class="layer">
+              <rect class="b" x="20" y="190" width="1160" height="92" rx="16"/>
+              <text class="tt start" x="40" y="229" style="font-size:17px">Verified query library</text>
+              <text class="ts start" x="40" y="249">named · described · approved</text>
+              <g class="card"><rect class="b" x="300" y="204" width="240" height="64" rx="10"/>
+                <text class="tt start" x="314" y="231" style="font-size:13.5px">Active license count</text>
+                <text class="ts start" x="314" y="251" style="font-size:11.5px">How many licenses are active?</text>
+                <circle class="seal" cx="518" cy="226" r="10"/><path class="seal-tick" d="M513 226l4 4 6-8"/></g>
+              <g class="card"><rect class="b" x="580" y="204" width="240" height="64" rx="10"/>
+                <text class="tt start" x="594" y="231" style="font-size:13.5px">Georgia licenses</text>
+                <text class="ts start" x="594" y="251" style="font-size:11.5px">List the Georgia license numbers</text>
+                <circle class="seal" cx="798" cy="226" r="10"/><path class="seal-tick" d="M793 226l4 4 6-8"/></g>
+              <g class="card"><rect class="b" x="860" y="204" width="240" height="64" rx="10"/>
+                <text class="tt start" x="874" y="231" style="font-size:13.5px">Late-2025 terminations</text>
+                <text class="ts start" x="874" y="251" style="font-size:11.5px">Which licenses ended Sep–Dec 2025?</text>
+                <circle class="seal" cx="1078" cy="226" r="10"/><path class="seal-tick" d="M1073 226l4 4 6-8"/></g>
+            </g>
+
+            <text class="band" x="20" y="334">ANSWER A QUESTION · EVERY TIME</text>
+
+            <g data-step="5" class="plain">
+              <rect class="b" x="20" y="440" width="150" height="84" rx="14"/>
+              <text class="tt" x="95" y="471">Question</text>
+              <text class="ts" x="95" y="493">“How many licenses</text>
+              <text class="ts" x="95" y="509">are in force?”</text>
+            </g>
+            <g data-step="5"><path class="edge ai-edge" d="M170 482H230" marker-end="url(#a2)"/><text class="lbl" x="200" y="472">asks</text></g>
+            <g data-step="5" class="rule">
+              <rect class="b" x="230" y="420" width="180" height="124" rx="14"/>
+              <text class="tt" x="320" y="463">Search the library</text>
+              <text class="ts" x="320" y="487">by the same words</text>
+              <text class="ts" x="320" y="505">or the same meaning</text>
+            </g>
+            <g data-step="5"><path class="edge" d="M320 420V282" marker-end="url(#a2)"/><text class="lbl start" x="332" y="362">searches</text></g>
+
+            <!-- exact -->
+            <g data-step="6"><path class="edge" d="M410 450C440 450 440 370 470 370" marker-end="url(#a2)"/></g>
+            <g data-step="6" class="decision"><rect class="b" x="470" y="350" width="160" height="40" rx="20"/><text class="tt" x="550" y="375" style="font-size:14px">Exact wording</text></g>
+            <g data-step="6"><path class="edge" d="M630 370H700" marker-end="url(#a2)"/></g>
+            <g data-step="6" class="rule">
+              <rect class="b" x="700" y="340" width="240" height="60" rx="14"/>
+              <text class="tt" x="820" y="366">Run the reviewed SQL</text>
+              <text class="ts" x="820" y="386">exactly as approved</text>
+            </g>
+            <g data-step="6"><path class="edge" d="M820 340V282" marker-end="url(#a2)"/><text class="lbl start" x="832" y="318">fetches</text></g>
+            <g data-step="6"><path class="edge" d="M940 370C1010 370 1010 455 1070 455" marker-end="url(#a2)"/><text class="lbl start" x="950" y="362">result</text></g>
+
+            <!-- close -->
+            <g data-step="7"><path class="edge" d="M410 482H470" marker-end="url(#a2)"/></g>
+            <g data-step="7" class="decision"><rect class="b" x="470" y="460" width="160" height="40" rx="20"/><text class="tt" x="550" y="485" style="font-size:14px">Close wording</text></g>
+            <g data-step="7"><path class="edge" d="M630 480H700" marker-end="url(#a2)"/></g>
+            <g data-step="7" class="plain">
+              <rect class="b" x="700" y="455" width="180" height="50" rx="12"/>
+              <text class="tt" x="790" y="477" style="font-size:15px">Did you mean…?</text>
+              <text class="ts" x="790" y="495">the user picks one</text>
+            </g>
+            <g data-step="7"><path class="edge" d="M790 455V400" marker-end="url(#a2)"/><text class="lbl start" x="800" y="432">confirmed</text></g>
+
+            <!-- no match -->
+            <g data-step="8"><path class="edge" d="M410 514C440 514 440 590 470 590" marker-end="url(#a2)"/></g>
+            <g data-step="8" class="decision"><rect class="b" x="470" y="570" width="160" height="40" rx="20"/><text class="tt" x="550" y="595" style="font-size:14px">No match</text></g>
+            <g data-step="8"><path class="edge ai-edge" d="M630 590H700" marker-end="url(#a2)"/></g>
+            <g data-step="8" class="ai">
+              <rect class="b" x="700" y="565" width="180" height="50" rx="12"/>
+              <text class="tt" x="790" y="587" style="font-size:14.5px">AI plans from datasets</text>
+              <text class="ts" x="790" y="604" style="font-size:11.5px">through the semantic layer</text>
+            </g>
+            <g data-step="8"><path class="edge" d="M880 590H920" marker-end="url(#a2)"/></g>
+            <g data-step="8" class="rule">
+              <rect class="b" x="920" y="565" width="130" height="50" rx="12"/>
+              <text class="tt" x="985" y="587" style="font-size:14.5px">Query engine</text>
+              <text class="ts" x="985" y="604" style="font-size:11.5px">writes the SQL</text>
+            </g>
+            <g data-step="8"><path class="edge" d="M1050 590H1105Q1125 590 1125 570V544" marker-end="url(#a2)"/><text class="lbl" x="1086" y="580">result</text></g>
+
+            <!-- answer -->
+            <g data-step="9" class="plain">
+              <rect class="b" x="1070" y="420" width="110" height="124" rx="14"/>
+              <text class="tt" x="1125" y="462">Answer</text>
+              <text class="ts" x="1125" y="486">shows the route</text>
+              <text class="ts" x="1125" y="503">+ developer</text>
+              <text class="ts" x="1125" y="519">trace</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="strip four" aria-label="What a verified query carries">
+          <div class="ex" data-step="4"><div class="k">SQL <span class="tag locked">re-approve to change</span></div><code>SELECT COUNT(*) AS total FROM PRODUCER_LICENSES WHERE LIC_STATUS = 'A'</code></div>
+          <div class="ex" data-step="4"><div class="k">Label <span class="tag free">edit any time</span></div><p class="q">Active license count</p></div>
+          <div class="ex" data-step="4"><div class="k">Business question <span class="tag free">edit any time</span></div><p>How many licenses are active?</p></div>
+          <div class="ex ai-ex" data-step="4"><div class="k">Notes for the AI <span class="tag free">edit any time</span></div><p>Counts licenses whose status code is A (active). Also called in-force licenses.</p></div>
+        </div>
+
+        <figcaption>
+          <span class="key"><span class="sw person"></span>Person</span>
+          <span class="key"><span class="sw ai"></span>AI: reads language, flexible</span>
+          <span class="key"><span class="sw rule"></span>Rules: approved, same result every time</span>
+          <span class="key"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle class="seal" cx="10" cy="10" r="9"/><path class="seal-tick" d="M5.5 10l3 3 5.5-7"/></svg>Approved, with a signed receipt</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="talk" aria-live="polite">
+    <div class="say"><div class="where" id="where">Overview</div><p id="say"></p></div>
+    <div class="controls">
+      <div class="btns">
+        <button class="btn" id="prev">‹ Back</button>
+        <button class="btn primary" id="next">Walk through ›</button>
+        <button class="btn" id="all">Show all</button>
+        <button class="btn" id="full" hidden>Full screen</button>
+      </div>
+      <div class="dots" id="dots" aria-label="Steps"></div>
+      <div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Esc</kbd> show all · <kbd>1</kbd> <kbd>2</kbd> diagram</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const NOTES = {
+    "semantic-layer": [
+      "The AI is good at language and unreliable at being exact. So it never touches the database directly. It speaks through a business dictionary your team approved, and a rules engine writes the SQL.",
+      "A business user asks a question in plain English. No SQL and no table names.",
+      "The AI agent understands the wording. It is not allowed to write its own SQL against raw tables, because that is where wrong joins and invented columns come from.",
+      "Instead it looks the words up in the semantic layer, the business dictionary your team reviewed. “Licenses” means the Licenses dataset. “Termination date” is a date field.",
+      "What comes out is a typed request: a form with fixed slots for the dataset, fields and filters. Anything that does not fit the form is flagged, never guessed.",
+      "The query engine turns that form into SQL by rules and checks every value against the field’s type. The same request produces the same SQL every time.",
+      "The database runs read-only SQL. The answer comes back with how it was found: which dataset, which filters, and anything that could not be applied."
+    ],
+    "verified-queries": [
+      "A good query written by an expert is worth keeping. We store it as a named, approved object, so the system reuses reviewed SQL instead of asking the AI to reinvent it.",
+      "An expert uploads SQL they trust, with a name, the business question it answers and optional notes for the AI. One spreadsheet can carry many queries.",
+      "Knowledge Studio checks the SQL against the catalog, links it to the datasets and fields it uses, and test-runs it.",
+      "A reviewer approves it. A person signs off before anyone else relies on it.",
+      "On publish it gets a signed receipt, a fingerprint of the exact SQL. Change the SQL and the approval lapses until it is reviewed again. Improve the name, question or AI notes and it stays approved.",
+      "When a question arrives, search looks through the library twice: for the same words, and for the same meaning in different words.",
+      "Exact approved wording: the reviewed SQL runs as it is. The AI writes nothing.",
+      "Close wording: the user sees “Did you mean…?” with up to three reviewed queries. They pick one and that SQL runs, or they choose none of these.",
+      "No match: the AI plans from the datasets, ranked by the same search, and the query engine from the first diagram writes the SQL.",
+      "Every answer says which route it took. Developers can open a trace showing what search found, what the AI was shown, and the time and tokens used."
+    ]
+  };
+  const slides = [...document.querySelectorAll(".slide")];
+  const tabs = [...document.querySelectorAll(".tab")];
+  const $ = id => document.getElementById(id);
+  let cur = 0, step = 0;
+
+  // A moving overlay on every arrow shows data travelling along it.
+  document.querySelectorAll("path.edge").forEach(edge => {
+    const flow = edge.cloneNode();
+    flow.removeAttribute("marker-end");
+    flow.setAttribute("class", edge.getAttribute("class").replace("edge", "flow"));
+    flow.setAttribute("aria-hidden", "true");
+    edge.after(flow);
+  });
+
+  function render() {
+    const slide = slides[cur], notes = NOTES[slide.id], last = notes.length - 1;
+    slides.forEach((s, i) => { s.hidden = i !== cur; });
+    tabs.forEach((t, i) => { t.setAttribute("aria-selected", String(i === cur)); t.tabIndex = i === cur ? 0 : -1; });
+    slide.dataset.mode = step ? "walk" : "overview";
+    slide.querySelectorAll("[data-step]").forEach(el => {
+      const k = +el.dataset.step;
+      el.classList.toggle("is-now", step > 0 && k === step);
+      el.classList.toggle("is-future", step > 0 && k > step);
+    });
+    $("where").textContent = step ? `Step ${step} of ${last}` : "The idea";
+    $("say").textContent = notes[step];
+    $("prev").disabled = cur === 0 && step === 0;
+    $("next").textContent = step === 0 ? "Walk through ›" : step < last ? "Next ›" : cur < slides.length - 1 ? "Next diagram ›" : "Done";
+    $("next").disabled = step === last && cur === slides.length - 1;
+    $("all").disabled = step === 0;
+    $("dots").innerHTML = "";
+    for (let i = 1; i <= last; i++) {
+      const d = document.createElement("button");
+      d.className = "dot"; d.textContent = i; d.setAttribute("aria-label", `Step ${i}`);
+      if (i === step) d.setAttribute("aria-current", "step");
+      d.onclick = () => { step = i; render(); };
+      $("dots").append(d);
+    }
+    if (location.hash.slice(1) !== slide.id) history.replaceState(null, "", "#" + slide.id);
+  }
+  function go(i, s = 0) { cur = Math.max(0, Math.min(slides.length - 1, i)); step = s; render(); }
+  function next() {
+    const last = NOTES[slides[cur].id].length - 1;
+    if (step < last) { step++; render(); } else if (cur < slides.length - 1) go(cur + 1);
+  }
+  function prev() {
+    if (step > 0) { step--; render(); } else if (cur > 0) go(cur - 1, NOTES[slides[cur - 1].id].length - 1);
+  }
+
+  tabs.forEach(t => t.onclick = () => go(+t.dataset.go));
+  $("next").onclick = next; $("prev").onclick = prev; $("all").onclick = () => { step = 0; render(); };
+  document.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && e.target === document.body)) { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Escape") { step = 0; render(); }
+    else if (e.key === "1" || e.key === "2") go(+e.key - 1);
+  });
+  window.addEventListener("hashchange", () => {
+    const i = slides.findIndex(s => s.id === location.hash.slice(1));
+    if (i >= 0 && i !== cur) go(i);
+  });
+  if (document.fullscreenEnabled) {
+    $("full").hidden = false;
+    $("full").onclick = () => {
+      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      Promise.resolve(p).catch(() => {});
+    };
+    document.addEventListener("fullscreenchange", () => { $("full").textContent = document.fullscreenElement ? "Exit full screen" : "Full screen"; });
+  }
+  const start = slides.findIndex(s => s.id === location.hash.slice(1));
+  go(start >= 0 ? start : 0);
+})();
+</script>
+
+</body></html>
